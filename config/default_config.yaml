@@ -1,0 +1,67 @@
+llm:
+  model: "gpt-4o-2024-08-06"
+  temperature_narrative: 0.7
+  temperature_schema: 0.0
+  max_tokens: 4096
+  embedding_model: "text-embedding-3-small"
+  embedding_dim: 1536
+
+retrieval:
+  top_k: 20
+  mmr_lambda: 0.7
+  rerank_top_n: 5
+  similarity_threshold: 0.3
+
+validation:
+  max_retries: 5
+  plausibility_percentile: 99
+  equity_shock_threshold: -0.15
+  credit_spread_threshold: 100
+  depth_multiplier_threshold: 0.9
+
+simulation:
+  horizon: 21
+  monte_carlo_paths: 1000
+  random_seed: 42
+  num_institutions: 10
+  confidence_level: 0.99
+
+market_dynamics:
+  price_impact_kappa: 0.1
+  spread_elasticity_eta_s: 0.5
+  depth_elasticity_eta_d: 0.3
+  volatility_scaling: 1.5
+  correlation_lift: 0.2
+
+agents:
+  leverage_cap_range: [1.5, 5.0]
+  capital_ratio_range: [0.08, 0.15]
+  liquidity_buffer_range: [0.05, 0.20]
+
+data:
+  fred_series:
+    - "DGS2"
+    - "DGS10"
+    - "BAMLH0A0HYM2"
+    - "DEXUSEU"
+    - "VIXCLS"
+  yahoo_tickers:
+    - "SPY"
+    - "QQQ"
+    - "IEF"
+    - "HYG"
+    - "GLD"
+    - "USO"
+  calibration_start: "2007-01-01"
+  calibration_end: "2019-12-31"
+  evaluation_start: "2020-01-01"
+  evaluation_end: "2024-12-31"
+
+intervention:
+  action_types:
+    - "liquidity_buffer"
+    - "hy_derisking"
+    - "index_protection"
+    - "leverage_tightening"
+    - "margin_addon"
+  success_threshold: 0.15

@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StressScenarioConstraints",
+  "description": "Parameterized constraint set Omega_s for stress scenario specification",
+  "type": "object",
+  "required": [
+    "scenario_id",
+    "factor_shocks",
+    "path_constraints",
+    "correlation_specification",
+    "liquidity_degradation"
+  ],
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "description": "Unique identifier for the scenario"
+    },
+    "severity_level": {
+      "type": "string",
+      "enum": ["moderate", "severe", "extreme"],
+      "description": "Overall severity classification"
+    },
+    "horizon_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 252,
+      "description": "Stress horizon in trading days"
+    },
+    "factor_shocks": {
+      "type": "object",
+      "description": "Terminal shock specifications for each risk factor",
+      "properties": {
+        "equity": {
+          "type": "object",
+          "properties": {
+            "terminal_shock_pct": {"type": "number", "minimum": -100, "maximum": 100},
+            "path_volatility": {"type": "number", "minimum": 0},
+            "drawdown_limit_pct": {"type": "number", "minimum": -100, "maximum": 0}
+          },
+          "required": ["terminal_shock_pct"]
+        },
+        "rates_2y": {
+          "type": "object",
+          "properties": {
+            "terminal_shock_bps": {"type": "number"},
+            "path_volatility": {"type": "number", "minimum": 0}
+          },
+          "required": ["terminal_shock_bps"]
+        },
+        "rates_10y": {
+          "type": "object",
+          "properties": {
+            "terminal_shock_bps": {"type": "number"},
+            "path_volatility": {"type": "number", "minimum": 0}
+          },
+          "required": ["terminal_shock_bps"]
+        },
+        "credit_spread": {
+          "type": "object",
+          "properties": {
+            "terminal_shock_bps": {"type": "number"},
+            "path_volatility": {"type": "number", "minimum": 0}
+          },
+          "required": ["terminal_shock_bps"]
+        },
+        "fx_usd_eur": {
+          "type": "object",
+          "properties": {
+            "terminal_shock_pct": {"type": "number"},
+            "path_volatility": {"type": "number", "minimum": 0}
+          },
+          "required": ["terminal_shock_pct"]
+        },
+        "volatility": {
+          "type": "object",
+          "properties": {
+            "terminal_level": {"type": "number", "minimum": 0},
+            "shock_pct": {"type": "number"}
+          },
+          "required": ["terminal_level"]
+        }
+      },
+      "required": ["equity", "rates_10y", "credit_spread", "volatility"]
+    },
+    "path_constraints": {
+      "type": "object",
+      "properties": {
+        "speed_limit_daily_pct": {"type": "number", "minimum": 0},
+        "regime_switch": {"type": "boolean"},
+        "regime_switch_day": {"type": "integer", "minimum": 0}
+      }
+    },
+    "correlation_specification": {
+      "type": "object",
+      "properties": {
+        "correlation_lift": {"type": "number", "minimum": -1, "maximum": 1},
+        "stress_regime": {"type": "boolean"}
+      },
+      "required": ["correlation_lift"]
+    },
+    "liquidity_degradation": {
+      "type": "object",
+      "properties": {
+        "spread_multiplier": {"type": "number", "minimum": 1.0},
+        "depth_multiplier": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "impact_amplification": {"type": "number", "minimum": 1.0}
+      },
+      "required": ["spread_multiplier", "depth_multiplier", "impact_amplification"]
+    },
+    "mechanism_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["fire_sale", "margin_spiral", "liquidity_spiral", "overlapping_holdings", "funding_stress", "credit_contagion"]
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "IDs of supporting crisis events from the evidence set"
+    }
+  }
+}

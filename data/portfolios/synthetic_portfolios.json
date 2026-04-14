@@ -1,0 +1,190 @@
+{
+  "metadata": {
+    "description": "Synthetic institutional portfolios for MacroRisk-Agent stress testing",
+    "generated_with_seed": 42,
+    "assets": ["SPY", "QQQ", "IEF", "HYG", "GLD", "USO"],
+    "notes": "Weights sum to 1.0 per portfolio. Leverage cap, capital ratio, and liquidity buffer drawn uniformly with seed=42."
+  },
+  "portfolios": [
+    {
+      "id": "PF-001",
+      "name": "Global Macro Balanced Fund",
+      "type": "hedge_fund",
+      "holdings": {
+        "SPY": 0.25,
+        "QQQ": 0.10,
+        "IEF": 0.30,
+        "HYG": 0.10,
+        "GLD": 0.15,
+        "USO": 0.10
+      },
+      "leverage_cap": 3.8,
+      "initial_capital_ratio": 0.12,
+      "liquidity_buffer_ratio": 0.08,
+      "nav_millions": 4200,
+      "risk_limit_var99_pct": 4.5
+    },
+    {
+      "id": "PF-002",
+      "name": "Midwest Regional Bank Treasury Portfolio",
+      "type": "bank",
+      "holdings": {
+        "SPY": 0.05,
+        "QQQ": 0.02,
+        "IEF": 0.55,
+        "HYG": 0.20,
+        "GLD": 0.10,
+        "USO": 0.08
+      },
+      "leverage_cap": 1.8,
+      "initial_capital_ratio": 0.10,
+      "liquidity_buffer_ratio": 0.18,
+      "nav_millions": 12500,
+      "risk_limit_var99_pct": 2.0
+    },
+    {
+      "id": "PF-003",
+      "name": "State Employees Pension Trust",
+      "type": "pension",
+      "holdings": {
+        "SPY": 0.35,
+        "QQQ": 0.15,
+        "IEF": 0.25,
+        "HYG": 0.10,
+        "GLD": 0.10,
+        "USO": 0.05
+      },
+      "leverage_cap": 1.5,
+      "initial_capital_ratio": 0.08,
+      "liquidity_buffer_ratio": 0.12,
+      "nav_millions": 32000,
+      "risk_limit_var99_pct": 3.5
+    },
+    {
+      "id": "PF-004",
+      "name": "Pacific Life & Annuity General Account",
+      "type": "insurance",
+      "holdings": {
+        "SPY": 0.10,
+        "QQQ": 0.05,
+        "IEF": 0.45,
+        "HYG": 0.25,
+        "GLD": 0.10,
+        "USO": 0.05
+      },
+      "leverage_cap": 2.0,
+      "initial_capital_ratio": 0.11,
+      "liquidity_buffer_ratio": 0.15,
+      "nav_millions": 18700,
+      "risk_limit_var99_pct": 2.5
+    },
+    {
+      "id": "PF-005",
+      "name": "Tech Growth Equity Fund",
+      "type": "mutual_fund",
+      "holdings": {
+        "SPY": 0.30,
+        "QQQ": 0.45,
+        "IEF": 0.05,
+        "HYG": 0.05,
+        "GLD": 0.10,
+        "USO": 0.05
+      },
+      "leverage_cap": 1.5,
+      "initial_capital_ratio": 0.09,
+      "liquidity_buffer_ratio": 0.10,
+      "nav_millions": 8900,
+      "risk_limit_var99_pct": 5.0
+    },
+    {
+      "id": "PF-006",
+      "name": "Relative-Value Volatility Arbitrage Fund",
+      "type": "hedge_fund",
+      "holdings": {
+        "SPY": 0.20,
+        "QQQ": 0.15,
+        "IEF": 0.15,
+        "HYG": 0.15,
+        "GLD": 0.20,
+        "USO": 0.15
+      },
+      "leverage_cap": 5.0,
+      "initial_capital_ratio": 0.14,
+      "liquidity_buffer_ratio": 0.06,
+      "nav_millions": 2800,
+      "risk_limit_var99_pct": 6.0
+    },
+    {
+      "id": "PF-007",
+      "name": "National Commercial Bank Liquidity Book",
+      "type": "bank",
+      "holdings": {
+        "SPY": 0.08,
+        "QQQ": 0.04,
+        "IEF": 0.50,
+        "HYG": 0.18,
+        "GLD": 0.12,
+        "USO": 0.08
+      },
+      "leverage_cap": 2.2,
+      "initial_capital_ratio": 0.13,
+      "liquidity_buffer_ratio": 0.20,
+      "nav_millions": 45000,
+      "risk_limit_var99_pct": 1.8
+    },
+    {
+      "id": "PF-008",
+      "name": "Municipal Workers Retirement System",
+      "type": "pension",
+      "holdings": {
+        "SPY": 0.30,
+        "QQQ": 0.10,
+        "IEF": 0.30,
+        "HYG": 0.15,
+        "GLD": 0.10,
+        "USO": 0.05
+      },
+      "leverage_cap": 1.6,
+      "initial_capital_ratio": 0.09,
+      "liquidity_buffer_ratio": 0.14,
+      "nav_millions": 21500,
+      "risk_limit_var99_pct": 3.0
+    },
+    {
+      "id": "PF-009",
+      "name": "Commodity-Enhanced Income Fund",
+      "type": "mutual_fund",
+      "holdings": {
+        "SPY": 0.15,
+        "QQQ": 0.05,
+        "IEF": 0.20,
+        "HYG": 0.20,
+        "GLD": 0.20,
+        "USO": 0.20
+      },
+      "leverage_cap": 1.7,
+      "initial_capital_ratio": 0.10,
+      "liquidity_buffer_ratio": 0.11,
+      "nav_millions": 5400,
+      "risk_limit_var99_pct": 4.0
+    },
+    {
+      "id": "PF-010",
+      "name": "Atlantic Re Global Insurance Reserve",
+      "type": "insurance",
+      "holdings": {
+        "SPY": 0.12,
+        "QQQ": 0.08,
+        "IEF": 0.40,
+        "HYG": 0.20,
+        "GLD": 0.12,
+        "USO": 0.08
+      },
+      "leverage_cap": 2.5,
+      "initial_capital_ratio": 0.15,
+      "liquidity_buffer_ratio": 0.17,
+      "nav_millions": 27300,
+      "risk_limit_var99_pct": 2.2
+    }
+  ]
+}
